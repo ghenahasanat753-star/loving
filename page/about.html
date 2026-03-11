@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes - من نحن</title>
+    
+    <!-- ربط ملف الـ CSS الرئيسي -->
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* تنسيقات إضافية خاصة بصفحة About */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #fef9f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+        }
+        
+        /* ===== HEADER مطابق للصورة ===== */
+        header {
+            background: #2c3e50;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* شريط التنقل - Offers Contact Booking Gallery Services Rooms About Home */
+        nav {
+            order: -1; /* لجعل القائمة تظهر على اليسار */
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 5px;
+            margin: 0;
+            padding: 0;
+        }
+        
+        nav ul li {
+            margin: 0;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-size: 15px;
+            display: inline-block;
+        }
+        
+        nav a:hover {
+            color: #e67e22;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        nav ul li a.active {
+            color: #e67e22;
+            background: rgba(255,255,255,0.1);
+            font-weight: 600;
+        }
+        
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .about-hero {
+            background: linear-gradient(135deg, #e67e22, #d35400);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-hero::before {
+            content: "🐕 🐩 🐕‍🦺 🦮";
+            font-size: 100px;
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            opacity: 0.15;
+            transform: rotate(-10deg);
+        }
+        
+        .about-hero::after {
+            content: "🐾 🐾 🐾 🐾";
+            font-size: 80px;
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            opacity: 0.15;
+            transform: rotate(10deg);
+        }
+        
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        .about-hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            opacity: 0.95;
+        }
+        
+        /* ===== ABOUT CONTENT ===== */
+        .about-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .about-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 40px;
+            border-bottom: 4px solid #e67e22;
+            transition: all 0.3s ease;
+        }
+        
+        .about-card:hover {
+            box-shadow: 0 10px 30px rgba(230, 126, 34, 0.15);
+        }
+        
+        .about-card h2 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .about-card h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: #e67e22;
+            margin: 15px auto 0;
+            border-radius: 5px;
+        }
+        
+        .about-card p {
+            font-size: 18px;
+            line-height: 1.9;
+            color: #333333;
+            margin-bottom: 20px;
+        }
+        
+        .about-quote {
+            background: #fdf4e3;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-right: 5px solid #e67e22;
+            font-size: 20px;
+            font-style: italic;
+            color: #333333;
+            text-align: center;
+        }
+        
+        .about-quote i {
+            color: #e67e22;
+            font-size: 30px;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .about-grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .about-feature {
+            background: #fef9f4;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .about-feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(230, 126, 34, 0.15);
+            border-color: #e67e22;
+        }
+        
+        .about-feature .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .about-feature h3 {
+            color: #e67e22;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        
+        .about-feature p {
+            color: #666666;
+            font-size: 15px;
+            line-height: 1.7;
+            margin: 0;
+        }
+        
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 50px 0;
+        }
+        
+        .stat-box {
+            background: #2c3e50;
+            color: white;
+            padding: 25px 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .stat-box:hover {
+            transform: translateY(-5px);
+            background: #e67e22;
+        }
+        
+        .stat-box .number {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-box .label {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        
+        /* زر العودة للصفحة الرئيسية */
+        .back-home {
+            text-align: center;
+            margin-top: 40px;
+        }
+        
+        .back-home .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #e67e22;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .back-home .btn:hover {
+            background: white;
+            color: #e67e22;
+            border-color: #e67e22;
+            transform: scale(1.05);
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+            font-size: 16px;
+        }
+        
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 3px;
+            }
+            
+            nav a {
+                padding: 6px 10px;
+                font-size: 14px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+                order: 1;
+            }
+            
+            nav {
+                order: 2;
+                width: 100%;
+            }
+            
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: #2c3e50;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+                text-align: center;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+                z-index: 999;
+                gap: 10px;
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav ul li {
+                margin: 5px 0;
+            }
+            
+            nav a {
+                display: block;
+                padding: 12px;
+                font-size: 16px;
+            }
+            
+            .about-grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .about-hero h1 {
+                font-size: 36px;
+            }
+            
+            .about-card {
+                padding: 25px;
+            }
+            
+            .about-card h2 {
+                font-size: 28px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER مطابق للصورة ===== -->
+    <header>
+        <div class="container flex">
+            <div class="logo">Loving Homes</div>
+            <div class="menu-toggle">☰</div>
+            <nav>
+               <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="offers.html" class="active">Offers</a></li>
+      </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ===== HERO SECTION ===== -->
+        <section class="about-hero">
+            <h1>🐾 عروض حصرية للكلاب 🐾</h1>
+            <p>عروض خاصة لضيوفنا الأعزاء من الكلاب</p>
+        </section>
+
+        <!-- ===== ABOUT CONTENT ===== -->
+        <div class="about-container">
+            <!-- البطاقة الرئيسية -->
+            <div class="about-card">
+                <h2>مرحباً بكم في Loving Homes</h2>
+                <p>
+                    <strong>Loving Homes</strong> هو فندق متخصص في رعاية الكلاب، تأسس عام 2026 توفير بيئة آمنة ومريحة للكلاب عندما يكون أصحابها مشغولين أو مسافرين. نحن نؤمن أن كل كلب يستحق أفضل رعاية واهتمام.
+                </p>
+                <p>
+                  بدأت فكرة الفندق عندما لاحظنا صعوبة العثور على أماكن موثوقة لرعاية الكلاب. قررنا إنشاء مكان يجمع بين الراحة الفندقية والرعاية المنزلية، مع طاقم مدرب ومحب للكلاب. واليوم، نحن فخورون بأننا أصبحنا الوجهة الأولى لرعاية الكلاب في المنطقة.
+                </p>
+                
+                <!-- اقتباس -->
+                <div class="about-quote">
+                    <i>❝</i>
+                    الكلب هو العضو الوحيد في عائلتك الذي يمكنك اختياره... ونحن نعدك أن نعتني به كما تعتني أنت به.
+                </div>
+                
+                <!-- إحصائيات -->
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <div class="number">15+</div>
+                        <div class="label">عام من الخبرة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">5000+</div>
+                        <div class="label">كلب سعيد</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">50+</div>
+                        <div class="label">غرفة مخصصة</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number">24/7</div>
+                        <div class="label">رعاية مستمرة</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- قيمنا -->
+            <div class="about-card">
+                <h2>قيمنا الأساسية</h2>
+                <div class="about-grid-2">
+                    <div class="about-feature">
+                        <div class="icon">❤️</div>
+                        <h3>الحب والاهتمام</h3>
+                        <p>نعامل كل كلب وكأنه فرد من عائلتنا، بحب واهتمام حقيقي.</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="icon">🛡️</div>
+                        <h3>السلامة والأمان</h3>
+                        <p>مراقبة على مدار الساعة وبيئة آمنة تماماً لكلبك.</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="icon">🏥</div>
+                        <h3>رعاية صحية</h3>
+                        <p>طبيب بيطري متاح ووجبات صحية متوازنة.</p>
+                    </div>
+                    <div class="about-feature">
+                        <div class="icon">🎾</div>
+                        <h3>نشاط ومرح</h3>
+                        <p>برامج ترفيهية ومناطق لعب مخصصة للكلاب.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- رؤيتنا -->
+            <div class="about-card">
+                <h2>رؤيتنا للمستقبل</h2>
+                <p>
+                    نطمح في <strong>Loving Homes</strong> إلى أن نكون الخيار الأول لأصحاب الكلاب في المنطقة، من خلال التطوير المستمر لخدماتنا ومرافقنا. نخطط لتوسيع فندقنا وإضافة المزيد من الخدمات المبتكرة مثل العلاج المائي وجلسات التدريب المتخصصة.
+                </p>
+                <p>
+                    هدفنا هو خلق مجتمع محب للكلاب حيث يشعر كل كلب وأصحابه بالثقة والراحة عندما يضعون كلابهم بين أيدينا.
+                </p>
+            </div>
+            
+            <!-- زر العودة للصفحة الرئيسية -->
+            <div class="back-home">
+                <a href="index.html" class="btn">العودة للصفحة الرئيسية</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>© 2026 Loving Homes - فندق رعاية الكلاب</p>
+    </footer>
+
+    <!-- ربط ملف الـ JavaScript -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const menuToggle = document.querySelector(".menu-toggle");
+            const navMenu = document.querySelector("nav ul");
+
+            if (menuToggle) {
+                menuToggle.addEventListener("click", function() {
+                    navMenu.classList.toggle("active");
+                    
+                    if (navMenu.classList.contains("active")) {
+                        menuToggle.innerHTML = "✕";
+                    } else {
+                        menuToggle.innerHTML = "☰";
+                    }
+                });
+            }
+
+            // إغلاق القائمة عند النقر على رابط
+            const navLinks = document.querySelectorAll("nav ul li a");
+            navLinks.forEach(link => {
+                link.addEventListener("click", function() {
+                    navMenu.classList.remove("active");
+                    menuToggle.innerHTML = "☰";
+                });
+            });
+        });
+    </script>
+</body>
+</html>

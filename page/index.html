@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0, user-scalable=yes">
+<title>Loving Homes Hotel</title>
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
+
+<style>
+    /* إضافة ميزات الوصول فقط - بدون تغيير التنسيقات الموجودة */
+    :root {
+        --bg-color: #fdfdfd;
+        --text-color: #333;
+        --card-bg: #ffffff;
+        --footer-bg: #2c3e50;
+        --transition: all 0.3s ease;
+    }
+
+    /* Dark Mode Variables */
+    body.dark-mode {
+        --bg-color: #1a1a1a;
+        --text-color: #f0f0f0;
+        --card-bg: #2d2d2d;
+        --footer-bg: #000000;
+    }
+
+    body.dark-mode {
+        background: var(--bg-color);
+        color: var(--text-color);
+    }
+
+    body.dark-mode .card,
+    body.dark-mode .room-card,
+    body.dark-mode .about-card {
+        background: var(--card-bg);
+        color: var(--text-color);
+    }
+
+    body.dark-mode footer {
+        background: var(--footer-bg);
+    }
+
+    /* التحكم في حجم الخط */
+    body.font-small {
+        font-size: 14px;
+    }
+
+    body.font-medium {
+        font-size: 16px;
+    }
+
+    body.font-large {
+        font-size: 18px;
+    }
+
+    body.font-xlarge {
+        font-size: 20px;
+    }
+
+    /* شريط إمكانية الوصول */
+    .accessibility-bar {
+        background: #e67e22;
+        padding: 10px 0;
+        position: sticky;
+        top: 0;
+        z-index: 1001;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    .accessibility-container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .accessibility-btn {
+        background: white;
+        color: #e67e22;
+        border: none;
+        padding: 8px 15px;
+        border-radius: 30px;
+        cursor: pointer;
+        font-weight: bold;
+        font-size: 14px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        border: 2px solid transparent;
+    }
+
+    .accessibility-btn:hover {
+        background: #e67e22;
+        color: white;
+        border-color: white;
+        transform: scale(1.05);
+    }
+
+    .font-controls {
+        display: flex;
+        gap: 5px;
+        background: white;
+        padding: 5px;
+        border-radius: 40px;
+    }
+
+    .font-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: #e67e22;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .font-btn:hover {
+        background: #d35400;
+        transform: scale(1.1);
+    }
+
+    .font-btn.small {
+        font-size: 14px;
+    }
+
+    .font-btn.large {
+        font-size: 22px;
+    }
+
+    .dark-mode-toggle {
+        background: white;
+        color: #e67e22;
+        border: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        font-size: 20px;
+    }
+
+    .dark-mode-toggle:hover {
+        background: #e67e22;
+        color: white;
+        transform: rotate(20deg);
+    }
+
+    .zoom-control {
+        display: flex;
+        gap: 5px;
+        background: white;
+        padding: 5px;
+        border-radius: 40px;
+    }
+
+    .zoom-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: none;
+        background: #e67e22;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+    }
+
+    .zoom-btn:hover {
+        background: #d35400;
+        transform: scale(1.1);
+    }
+
+    @media (max-width: 768px) {
+        .accessibility-container {
+            justify-content: center;
+        }
+        
+        .font-controls,
+        .zoom-control {
+            order: 1;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- شريط إمكانية الوصول (Accessibility Bar) - مضاف فقط -->
+<div class="accessibility-bar">
+    <div class="accessibility-container">
+        <!-- التحكم في حجم الخط -->
+        <div class="font-controls">
+            <button class="font-btn small" onclick="changeFontSize('small')" title="تصغير الخط">A-</button>
+            <button class="font-btn" onclick="changeFontSize('medium')" title="الخط العادي">A</button>
+            <button class="font-btn large" onclick="changeFontSize('large')" title="تكبير الخط">A+</button>
+            <button class="font-btn" onclick="changeFontSize('xlarge')" title="تكبير كبير">A++</button>
+        </div>
+        
+        <!-- زر Dark Mode -->
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()" title="الوضع الليلي">
+            <span class="dark-icon">🌙</span>
+            <span class="light-icon" style="display:none;">☀️</span>
+        </button>
+        
+        <!-- أزرار التكبير والتصغير -->
+        <div class="zoom-control">
+            <button class="zoom-btn" onclick="zoomOut()" title="تصغير">−</button>
+            <button class="zoom-btn" onclick="resetZoom()" title="حجم عادي">↺</button>
+            <button class="zoom-btn" onclick="zoomIn()" title="تكبير">+</button>
+        </div>
+    </div>
+</div>
+
+<header>
+<div class="container flex">
+<div class="logo">Loving Homes</div>
+<div class="menu-toggle">☰</div>
+<nav>
+ <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="offers.html" class="active">Offers</a></li>
+      </ul>
+</nav>
+</div>
+<link rel="stylesheet" href="style.css">
+</header>
+
+<section class="hero">
+<div>
+<h1>Welcome to Loving Homes Hotel</h1>
+<a href="offers.html" class="btn">Book Now</a>
+</div>
+</section>
+
+<footer>© 2026 Loving Homes Hotel</footer>
+
+<script>
+// ===== وظائف إمكانية الوصول - مضاف فقط =====
+
+// 1. تغيير حجم الخط
+function changeFontSize(size) {
+    document.body.classList.remove('font-small', 'font-medium', 'font-large', 'font-xlarge');
+    document.body.classList.add(`font-${size}`);
+    localStorage.setItem('preferred-font-size', size);
+}
+
+// 2. تبديل Dark Mode
+function toggleDarkMode() {
+    document.body.classList.toggle('dark-mode');
+    
+    const darkIcon = document.querySelector('.dark-icon');
+    const lightIcon = document.querySelector('.light-icon');
+    
+    if (document.body.classList.contains('dark-mode')) {
+        darkIcon.style.display = 'none';
+        lightIcon.style.display = 'inline';
+        localStorage.setItem('dark-mode', 'enabled');
+    } else {
+        darkIcon.style.display = 'inline';
+        lightIcon.style.display = 'none';
+        localStorage.setItem('dark-mode', 'disabled');
+    }
+}
+
+// 3. التكبير والتصغير
+let currentZoom = 100;
+
+function zoomIn() {
+    if (currentZoom < 150) {
+        currentZoom += 10;
+        document.body.style.zoom = currentZoom + '%';
+    }
+}
+
+function zoomOut() {
+    if (currentZoom > 70) {
+        currentZoom -= 10;
+        document.body.style.zoom = currentZoom + '%';
+    }
+}
+
+function resetZoom() {
+    currentZoom = 100;
+    document.body.style.zoom = '100%';
+}
+
+// 4. تحميل التفضيلات المحفوظة
+window.addEventListener('load', function() {
+    const savedFontSize = localStorage.getItem('preferred-font-size');
+    if (savedFontSize) {
+        changeFontSize(savedFontSize);
+    }
+    
+    const savedDarkMode = localStorage.getItem('dark-mode');
+    if (savedDarkMode === 'enabled') {
+        document.body.classList.add('dark-mode');
+        document.querySelector('.dark-icon').style.display = 'none';
+        document.querySelector('.light-icon').style.display = 'inline';
+    }
+});
+
+// 5. دعم التكبير باستخدام لوحة المفاتيح
+document.addEventListener('keydown', function(e) {
+    if (e.ctrlKey) {
+        if (e.key === '+' || e.key === '=') {
+            e.preventDefault();
+            zoomIn();
+        } else if (e.key === '-' || e.key === '_') {
+            e.preventDefault();
+            zoomOut();
+        } else if (e.key === '0') {
+            e.preventDefault();
+            resetZoom();
+        }
+    }
+});
+
+// 6. وظائف القائمة للجوال (مع الحفاظ على الكود الموجود)
+document.addEventListener("DOMContentLoaded", function() {
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navMenu = document.querySelector("nav ul");
+
+    if (menuToggle) {
+        menuToggle.addEventListener("click", () => {
+            navMenu.classList.toggle("active");
+        });
+    }
+});
+</script>
+
+</body>
+</html>

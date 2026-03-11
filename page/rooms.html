@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loving Homes - غرف وأجنحة الكلاب</title>
+
+<style>
+/* ===== LOVING HOMES DOG RESORT STYLE ===== */
+:root{
+  --primary: #e67e22; /* Warm Orange */
+  --dark: #2c3e50;    /* Professional Dark Blue */
+  --light: #fdfdfd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--light);
+  color:#333;
+  line-height:1.6;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:var(--dark);
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.flex{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:white;
+  font-size:24px;
+  font-weight:bold;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+}
+
+nav ul li{
+  margin-left:20px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover,
+nav ul li a.active{
+  color:var(--primary);
+  font-weight:bold;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:40vh;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1591768575198-88dac53fbd0a?auto=format&fit=crop&w=1080&q=80');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  flex-direction:column;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom: 10px;
+}
+
+.hero p{
+  font-size:20px;
+}
+
+/* ===== ROOMS SECTION ===== */
+.section{
+  padding:60px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:40px;
+  color:var(--dark);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,0.08);
+  transition:0.3s;
+  border-bottom: 4px solid transparent;
+}
+
+.card img{
+  width:100%;
+  height:250px;
+  object-fit:cover;
+  display:block;
+}
+
+.card-content{
+  padding:25px;
+}
+
+.card-content h3{
+  font-size:22px;
+  margin-bottom:12px;
+  color:var(--primary);
+}
+
+.card-content p{
+  font-size:16px;
+  color:#666;
+  line-height:1.7;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  border-bottom-color: var(--primary);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:30px;
+  margin-top:50px;
+  font-size:16px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav ul{
+    display:none;
+    flex-direction:column;
+    background:var(--dark);
+    position:absolute;
+    top:60px;
+    left:0; /* تغيير من right إلى left للعربية */
+    width:220px;
+    padding:20px;
+  }
+
+  nav ul.active{
+    display:flex;
+  }
+
+  nav ul li{
+    margin:15px 0;
+  }
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+  });
+});
+</script>
+
+</head>
+<body>
+
+<header>
+  <div class="container flex">
+    <div class="logo">🐾 Loving Homes</div>
+    <div class="menu-toggle">☰</div>
+    <nav>
+       <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="offers.html" class="active">Offers</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>أجنحة فاخرة للكلاب</h1>
+  <p>مساحات آمنة ونظيفة ومريحة لأصدقائك الأعزاء</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">أماكن إقامة الكلاب</h2>
+    <div class="grid">
+      
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=800&q=80" alt="Royal Suite">
+        <div class="card-content">
+          <h3>الجناح الملكي للكلاب</h3>
+          <p>مساحة كبيرة جداً مع فراش طبي، وكاميرا مراقبة خاصة، و3 جولات مشي يومية في الهواء الطلق.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=800&q=80" alt="Deluxe Room">
+        <div class="card-content">
+          <h3>غرفة ديلوكس</h3>
+          <p>غرفة مريحة ومكيفة مع وجبات ممتازة ووقت لعب جماعي مع الكلاب الأخرى.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&w=800&q=80" alt="Standard Cabin">
+        <div class="card-content">
+          <h3>كابينة قياسية</h3>
+          <p>مساحة مريحة وآمنة مثالية للإقامات القصيرة، مع فرش نظيف وتعقيم يومي.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Loving Homes - منتجع متخصص للعناية بالكلاب</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loving Homes - Our Location</title>
+
+<style>
+/* ===== LOVING HOMES DOG RESORT STYLE ===== */
+:root{
+  --primary: #e67e22; /* Warm Orange */
+  --dark: #2c3e50;    /* Professional Dark Blue */
+  --light: #fdfdfd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--light);
+  color:#333;
+  line-height:1.6;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:var(--dark);
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.flex{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:white;
+  font-size:24px;
+  font-weight:bold;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+}
+
+nav ul li{
+  margin-left:20px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover,
+nav ul li a.active{
+  color:var(--primary);
+  font-weight:bold;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== SECTION ===== */
+.section{
+  padding:60px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:20px;
+  color:var(--dark);
+}
+
+.section p{
+  text-align:center;
+  font-size:18px;
+  max-width:800px;
+  margin:0 auto 40px auto;
+  color:#666;
+}
+
+.location-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.info-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.info-card h3 {
+  color: var(--primary);
+  margin-bottom: 10px;
+}
+
+.map-container{
+  width:100%;
+  height:450px;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 8px 25px rgba(0,0,0,0.1);
+  border: 4px solid white;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:30px;
+  margin-top:50px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav ul{
+    display:none;
+    flex-direction:column;
+    background:var(--dark);
+    position:absolute;
+    top:60px;
+    right:0;
+    width:220px;
+    padding:20px;
+  }
+
+  nav ul.active{
+    display:flex;
+  }
+
+  nav ul li{
+    margin:15px 0;
+  }
+
+  .menu-toggle{
+    display:block;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+  });
+});
+</script>
+
+</head>
+<body>
+
+<header>
+  <div class="container flex">
+    <div class="logo">🐾 Loving Homes</div>
+    <div class="menu-toggle">☰</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="offers.html">offers</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="location.html" class="active">Location</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Visit Our Dog Resort</h2>
+    <p>We are located in a quiet, green area perfect for your dog's relaxation and outdoor activities.</p>
+
+    <div class="location-info">
+      <div class="info-card">
+        <h3>Address</h3>
+        <p>123 Pet Friendly Lane,<br>Abdoun, Amman, Jordan</p>
+      </div>
+      <div class="info-card">
+        <h3>Business Hours</h3>
+        <p>Mon - Sun: 8:00 AM - 8:00 PM<br>24/7 For Boarded Guests</p>
+      </div>
+    </div>
+
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3381.85898578323!2d35.818911!3d31.953906!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151c6b9d75e9e1b7%3A0x3a55c5e5d2fbc7f3!2sAbdoun%2C%20Amman%2C%20Jordan!5e0!3m2!1sen!2sjo!4v1700000000000!5m2!1sen!2sjo" 
+        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Loving Homes - Professional Dog Care Center</p>
+</footer>
+
+</body>
+</html>

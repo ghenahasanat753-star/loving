@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loving Homes - عروض خاصة للكلاب</title>
+
+<style>
+/* ===== LOVING HOMES DOG RESORT STYLE ===== */
+:root{
+  --primary: #e67e22; /* Warm Orange */
+  --dark: #2c3e50;    /* Professional Dark Blue */
+  --light: #fdfdfd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--light);
+  color:#333;
+  line-height:1.6;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:var(--dark);
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.flex{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:white;
+  font-size:24px;
+  font-weight:bold;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+}
+
+nav ul li{
+  margin-left:20px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover,
+nav ul li a.active{
+  color:var(--primary);
+  font-weight:bold;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:40vh;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&w=1080&q=80');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  flex-direction:column;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom: 10px;
+}
+
+.hero p{
+  font-size:20px;
+}
+
+/* ===== OFFERS SECTION ===== */
+.section{
+  padding:60px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:40px;
+  color:var(--dark);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,0.08);
+  transition:0.3s;
+  position: relative;
+}
+
+/* Badge for discount */
+.badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: var(--primary);
+  color: white;
+  padding: 5px 15px;
+  border-radius: 20px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  display:block;
+}
+
+.card-content{
+  padding:25px;
+}
+
+.card-content h3{
+  font-size:22px;
+  margin-bottom:12px;
+  color:var(--primary);
+}
+
+.card-content p{
+  font-size:16px;
+  color:#666;
+}
+
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow: 0 12px 25px rgba(230, 126, 34, 0.2);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:30px;
+  margin-top:50px;
+  font-size:16px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav ul{
+    display:none;
+    flex-direction:column;
+    background:var(--dark);
+    position:absolute;
+    top:60px;
+    left:0;
+    width:220px;
+    padding:20px;
+  }
+
+  nav ul.active{ display:flex; }
+  .menu-toggle{ display:block; }
+  .hero h1{ font-size:32px; }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+  });
+});
+</script>
+
+</head>
+<body>
+
+<header>
+  <div class="container flex">
+    <div class="logo">🐾 Loving Homes</div>
+    <div class="menu-toggle">☰</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="offers.html" class="active">Offers</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>عروض حصرية للكلاب</h1>
+  <p>عروض خاصة لضيوفنا الأعزاء من الكلاب</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">عروض لفترة محدودة</h2>
+    <div class="grid">
+      
+
+      <div class="card">
+    <div class="badge">وفر 15%</div>
+    <img src="https://images.unsplash.com/photo-1541599540903-216a46ca1ad0?auto=format&fit=crop&w=800&q=80" alt="عطلة نهاية الأسبوع">
+    <div class="card-content">
+        <h3>عطلة نهاية الأسبوع</h3>
+        <p>احجز إقامة ليومي الجمعة والسبت واحصل على جلسة استحمام وتنظيف مجانية لكلبك.</p>
+    </div>
+</div>
+
+
+      <div class="card">
+        <div class="badge">عرض خاص</div>
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Training Promo">
+        <div class="card-content">
+          <h3>باقة الجرو الجديد</h3>
+          <p>جرو جديد؟ احصل على 3 جلسات تدريب اجتماعي وفحص صحي بخصم 20٪ من السعر العادي.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge">ضيف جديد</div>
+        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&w=800&q=80" alt="First Stay">
+        <div class="card-content">
+          <h3>عرض الزيارة الأولى</h3>
+          <p>احصل على أول ليلة مجاناً عند حجز إقامة 3 ليالي أو أكثر في فندقنا.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="badge">شهري</div>
+        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80" alt="Daycare Bundle">
+        <div class="card-content">
+          <h3>باقة الرعاية اليومية</h3>
+          <p>اشتر 10 جلسات رعاية يومية واحصل على جلستين مجاناً! مثالية لأصحاب الكلاب المشغولين.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Loving Homes - الوجهة المثالية للعناية بالكلاب</p>
+</footer>
+
+</body>
+</html>

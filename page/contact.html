@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loving Homes - Contact Our Dog Resort</title>
+
+<style>
+/* ===== LOVING HOMES DOG RESORT STYLE ===== */
+:root{
+  --primary: #e67e22; /* Warm Orange */
+  --dark: #2c3e50;    /* Professional Dark Blue */
+  --light: #fdfdfd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--light);
+  color:#333;
+  line-height:1.6;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* ===== HEADER ===== */
+header{
+  background:var(--dark);
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.flex{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:white;
+  font-size:24px;
+  font-weight:bold;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+}
+
+nav ul li{
+  margin-left:20px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover,
+nav ul li a.active{
+  color:var(--primary);
+  font-weight:bold;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  color:white;
+  cursor:pointer;
+}
+
+/* ===== HERO ===== */
+.hero{
+  height:40vh;
+  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+  url('https://images.unsplash.com/photo-1587300003388-59208cc962cb?auto=format&fit=crop&w=1080&q=80');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  flex-direction:column;
+}
+
+.hero h1{
+  font-size:48px;
+  margin-bottom: 10px;
+}
+
+.hero p{
+  font-size:20px;
+}
+
+/* ===== CONTACT SECTION ===== */
+.section{
+  padding:60px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:20px;
+  color:var(--dark);
+}
+
+.section p{
+  text-align:center;
+  font-size:18px;
+  max-width:800px;
+  margin:0 auto 40px auto;
+  color:#666;
+}
+
+/* ===== CONTACT FORM & INFO ===== */
+.contact-wrapper {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 40px;
+  margin-top: 40px;
+}
+
+.contact-info-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.info-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  border-left: 5px solid var(--primary);
+}
+
+.info-card h3 {
+  color: var(--dark);
+  margin-bottom: 5px;
+}
+
+form{
+  background:white;
+  padding:30px;
+  border-radius:10px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+
+form input,
+form textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:1px solid #ddd;
+  border-radius:6px;
+  font-family: inherit;
+}
+
+form textarea{
+  resize:none;
+  height:120px;
+}
+
+form button{
+  width:100%;
+  padding:12px;
+  background:var(--primary);
+  color:white;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-size:16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+form button:hover{
+  background: #d35400; /* Darker orange */
+  transform: translateY(-2px);
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:30px;
+  margin-top:50px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  nav ul{
+    display:none;
+    flex-direction:column;
+    background:var(--dark);
+    position:absolute;
+    top:60px;
+    right:0;
+    width:220px;
+    padding:20px;
+  }
+
+  nav ul.active{
+    display:flex;
+  }
+
+  nav ul li{
+    margin:15px 0;
+  }
+
+  .menu-toggle{
+    display:block;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+  });
+
+  // Simple alert on form submission
+  document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+    alert("Woof! Thank you for your message. We'll get back to you soon!");
+    this.reset();
+  });
+});
+</script>
+
+</head>
+<body>
+
+<header>
+  <div class="container flex">
+    <div class="logo">🐾 Loving Homes</div>
+    <div class="menu-toggle">☰</div>
+    <nav>
+       <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="offers.html" class="active">Offers</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>Contact Us</h1>
+  <p>Have questions about your dog's stay? We're here to help!</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">Get in Touch</h2>
+    <p>Fill out the form below or reach us through our contact details. Our team loves to chat about your furry friends!</p>
+
+    <div class="contact-wrapper">
+      <div class="contact-info-cards">
+        <div class="info-card">
+          <h3>📞 Phone</h3>
+          <p>+1 (555) 123-4567</p>
+        </div>
+        <div class="info-card">
+          <h3>📧 Email</h3>
+          <p>hello@lovinghomes.com</p>
+        </div>
+        <div class="info-card">
+          <h3>📍 Address</h3>
+          <p>123 Pet Friendly Lane, CA 90210</p>
+        </div>
+      </div>
+
+      <form id="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <input type="text" placeholder="Dog's Name (Optional)">
+        <textarea placeholder="How can we help you?" required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Loving Homes - Professional Dog Care Center</p>
+</footer>
+
+</body>
+</html>

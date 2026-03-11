@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loving Homes - خدمات الكلاب</title>
+
+<style>
+:root{
+  --primary: #e67e22; /* Signature Orange */
+  --dark: #2c3e50;    /* Professional Dark Blue */
+  --light: #fdfdfd;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background:var(--light);
+  color:#333;
+  line-height:1.6;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+header{
+  background:var(--dark);
+  padding:15px 0;
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+.flex{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  color:white;
+  font-size:24px;
+  font-weight:bold;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+}
+
+nav ul li{
+  margin-left:20px;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  transition:0.3s;
+}
+
+nav a:hover,
+nav ul li a.active{
+  color:var(--primary);
+  font-weight:bold;
+}
+
+.menu-toggle{
+  display:none;
+  font-size:28px;
+  color:white;
+  cursor:pointer;
+}
+
+.hero{
+  height:50vh;
+  background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+  url('https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=1080&q=80');
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  color:white;
+  flex-direction:column;
+}
+
+.hero h1{
+  font-size:48px;
+}
+
+.hero p{
+  font-size:20px;
+}
+
+.section{
+  padding:60px 0;
+}
+
+.section-title{
+  text-align:center;
+  font-size:34px;
+  margin-bottom:40px;
+  color:var(--dark);
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:white;
+  border-radius:10px;
+  overflow:hidden;
+  box-shadow:0 6px 15px rgba(0,0,0,0.1);
+  transition:0.3s;
+}
+
+.card img{
+  width:100%;
+  display:block;
+  height:200px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:20px;
+}
+
+.card-content h3{
+  font-size:22px;
+  margin-bottom:10px;
+  color:var(--primary);
+}
+
+.card-content p{
+  font-size:16px;
+  color:#555;
+  line-height:1.7;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+footer{
+  background:var(--dark);
+  color:white;
+  text-align:center;
+  padding:20px;
+  margin-top:50px;
+  font-size:16px;
+}
+
+@media(max-width:768px){
+  nav ul{
+    display:none;
+    flex-direction:column;
+    background:var(--dark);
+    position:absolute;
+    top:60px;
+    left:0; /* تغيير من right إلى left للعربية */
+    width:220px;
+    padding:20px;
+  }
+
+  nav ul.active{
+    display:flex;
+  }
+
+  nav ul li{
+    margin:15px 0;
+  }
+
+  .menu-toggle{
+    display:block;
+  }
+
+  .hero h1{
+    font-size:32px;
+  }
+
+  .hero p{
+    font-size:16px;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navMenu = document.querySelector("nav ul");
+
+  menuToggle.addEventListener("click", () => {
+      navMenu.classList.toggle("active");
+  });
+});
+</script>
+
+</head>
+<body>
+
+<header>
+  <div class="container flex">
+    <div class="logo">Loving Homes</div>
+    <div class="menu-toggle">☰</div>
+    <nav>
+       <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="rooms.html">Rooms</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="booking.html">Booking</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="offers.html" class="active">Offers</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <h1>خدماتنا</h1>
+  <p>رعاية ممتازة لجعل إقامة كلبك لا تُنسى</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section-title">ماذا نقدم</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&w=800&q=80" alt="إقامة الكلاب">
+        <div class="card-content">
+          <h3>إقامة الكلاب</h3>
+          <p>إقامة ليلية آمنة ومريحة مع إشراف على مدار الساعة وتحكم في درجة الحرارة.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="تجميل الكلاب">
+        <div class="card-content">
+          <h3>تجميل احترافي</h3>
+          <p>سبا متكامل يشمل الاستحمام وتصفيف الشعر وتقليم الأظافر لأصدقائك الأعزاء.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=800&q=80" alt="تدريب الكلاب">
+        <div class="card-content">
+          <h3>تدريب سلوكي</h3>
+          <p>جلسات تدريب بإشراف خبراء تركز على الطاعة والتعزيز الإيجابي.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1591768575198-88dac53fbd0a?auto=format&fit=crop&w=800&q=80" alt="رعاية يومية">
+        <div class="card-content">
+          <h3>رعاية يومية ولعب</h3>
+          <p>أيام مليئة بالمرح مع لعب جماعي تحت الإشراف وبرامج تمارين تفاعلية.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Loving Homes - فندق العناية بالكلاب</p>
+</footer>
+
+</body>
+</html>
